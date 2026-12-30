@@ -2,7 +2,13 @@
 
 Your phone's notification shade, on your car's Android Auto screen.
 
-Android Auto shows a handful of messaging apps and hides everything else. A delivery update, a 2FA code, a calendar reminder, a smart-home alert, a message from an app Google never approved for cars: none of it reaches the dashboard. You either ignore it until you park or you pick up the phone. AA Notification Shade fixes that by putting every notification on the car screen as a large, readable card, newest first, with buttons to hear it read aloud, reply by voice, or clear it.
+Works on Android 14 and newer. Built for Android 17 and tested on a Pixel 10 Pro with Android Auto 18.1.
+
+[Download the latest version](https://github.com/Greek-Toga/AA-Notification-Shade/releases/latest) · [All releases](https://github.com/Greek-Toga/AA-Notification-Shade/releases) · [What's changed](CHANGELOG.md)
+
+Tapping the APK isn't enough to get this app into the car. Follow the steps under [Install](#install).
+
+Android Auto shows a handful of messaging apps and hides everything else. A delivery update, a calendar reminder, a smart-home alert, a message from an app Google never approved for cars: none of it reaches the dashboard. You either ignore it until you park or you pick up the phone. AA Notification Shade fixes that by putting every notification on the car screen as a large, readable card, newest first, with buttons to hear it read aloud, reply by voice, or clear it.
 
 ## Pictures
 
@@ -21,17 +27,6 @@ Android Auto shows a handful of messaging apps and hides everything else. A deli
 
 These pictures are drawings of the app made for this page. The apps, people and messages in them are made up. Android Auto draws its own bar and buttons, so they can look different in your car.
 
-## Why it exists
-
-It started as a companion to [Notification Shade Widget](https://github.com/Greek-Toga/Notification-Shade-Widget), a home-screen widget that shows the notification shade in Material You style. The widget was useful enough on the phone that the obvious gap was the car. Android Auto's own notification support only covers apps that ship a car version, and some of those (Telegram forks like Nagram, for one) show messages in the car unreliably or not at all. So this app reads the phone's notifications itself and draws them on the car screen, with no dependence on whether each app bothered to support Android Auto.
-
-## Who it's for
-
-- Drivers who use messaging apps Android Auto doesn't support, or supports badly: Telegram forks such as Nagram, community chat, work chat, anything without a car version.
-- People whose day runs on notifications that aren't messages: delivery drivers watching dispatch and order apps, contractors and field techs waiting on job alerts, parents watching school and location apps, anyone with a home-security or doorbell app.
-- Anyone who wants to glance at what just arrived without touching the phone, and have it read aloud instead of reading it.
-- Owners of older cars with small screens. The text is sized for an 800×480 head unit, which is where most factory Android Auto screens from the last decade sit.
-
 ## What it does
 
 - One card per notification, strictly newest first. A new one lands on top and the rest move down. Nothing is grouped or truncated.
@@ -45,9 +40,16 @@ It started as a companion to [Notification Shade Widget](https://github.com/Gree
 - Works in Android Auto's split-screen layout. The cards resize to whatever space the car gives them.
 - Choose which apps appear. Music and video players are left out by default because their notifications are controls, not news.
 
-## Privacy
+## Why it exists
 
-The app has no internet permission, so it cannot send your notifications anywhere. It reads them only to draw them on the car screen. Reply by voice uses your phone's own speech recognition. There are no ads, no analytics and no account.
+It started as a companion to [Notification Shade Widget](https://github.com/Greek-Toga/Notification-Shade-Widget), a home-screen widget that shows the notification shade in Material You style. The widget was useful enough on the phone that the obvious gap was the car. Android Auto's own notification support only covers apps that ship a car version, and some of those (Telegram forks like Nagram, for one) show messages in the car unreliably or not at all. So this app reads the phone's notifications itself and draws them on the car screen, with no dependence on whether each app bothered to support Android Auto.
+
+## Who it's for
+
+- Drivers who use messaging apps Android Auto doesn't support, or supports badly: Telegram forks such as Nagram, community chat, work chat, anything without a car version.
+- People whose day runs on notifications that aren't messages: delivery drivers watching dispatch and order apps, contractors and field techs waiting on job alerts, parents watching school and location apps, anyone with a home-security or doorbell app.
+- Anyone who wants to glance at what just arrived without touching the phone, and have it read aloud instead of reading it.
+- Owners of older cars with small screens. The text is sized for an 800×480 head unit, which is where most factory Android Auto screens from the last decade sit.
 
 ## Requirements
 
@@ -55,7 +57,7 @@ The app has no internet permission, so it cannot send your notifications anywher
 - A car or head unit with Android Auto, wired or wireless.
 - A Wi-Fi connection on the phone during installation (Shizuku starts through Wireless debugging, which needs Wi-Fi).
 
-## Installing
+## Install
 
 This app isn't on the Play Store, and Android Auto refuses to show apps it thinks didn't come from the Play Store. Tapping the APK in your file manager installs it, but it will never appear in the car. The fix is [UnknownAuto](https://github.com/GitMag/UnknownAuto), a free, open-source installer that records the install as coming from Google Play so Android Auto accepts it. UnknownAuto in turn needs [Shizuku](https://shizuku.rikka.app/), which gives it the system permission to do that without root.
 
@@ -73,8 +75,8 @@ Do the setup steps first, in order. Each one is needed.
 
 ### Installing AA Notification Shade
 
-1. Download [`AANotificationShade-1.8.apk`](https://github.com/Greek-Toga/AA-Notification-Shade/raw/main/apk/AANotificationShade-1.8.apk) from the `apk` folder of this repository. Its SHA-256 is `39f68c2400b157dfcb80cec588c278a1872d1dc27e17dd2f18f59ff1bbef87f3`.
-2. Open UnknownAuto. Tap Load APK and choose `AANotificationShade-1.8.apk`.
+1. Download the APK from the [latest release](https://github.com/Greek-Toga/AA-Notification-Shade/releases/latest). Its SHA-256 is listed there if you want to check the file.
+2. Open UnknownAuto. Tap Load APK and choose the APK you downloaded.
 3. Tap Install and confirm the system prompt. When Shizuku asks UnknownAuto for permission the first time, choose "Allow all the time".
 
 ### First run
@@ -94,12 +96,16 @@ Shizuku and Wireless debugging are only needed while installing or updating. You
 
 Every update has to go through UnknownAuto too, or the app disappears from the car again. Start Shizuku (setup step 4; once paired, you only need to turn Wireless debugging on and tap Start), open UnknownAuto, tap Load APK, choose the new APK, and tap Update. Your settings are kept.
 
-## Limits
+## Good to know
 
 - Tapping a card doesn't open the app it came from. Most apps have no car version, so there is nothing for Android Auto to open.
 - No typed replies. Android Auto doesn't allow a keyboard while driving.
 - No swipe to dismiss. Android Auto doesn't tell an app where a swipe started, so the X is how you clear a card.
 - Android Auto treats the app as a navigation app, because that is the only kind allowed to draw freely on the car screen. It doesn't give directions.
+
+## Privacy
+
+The app has no internet permission, so it cannot send your notifications anywhere. It reads them only to draw them on the car screen. Reply by voice uses your phone's own speech recognition. There are no ads, no analytics and no account.
 
 ## Building from source
 
@@ -110,9 +116,26 @@ Every update has to go through UnknownAuto too, or the app disappears from the c
 
 On the first build, `tools/resolve.py` downloads the Android for Cars App Library (`androidx.car.app:app:1.7.0`) and its dependencies from Google's Maven and Maven Central into `libs/`.
 
-The app is a Car App Library navigation app that draws its own cards on the map surface with a `Canvas`, on a dedicated render thread, so scrolling stays smooth on slow head units. See [CHANGELOG.md](CHANGELOG.md) for the history.
+## How it works
+
+The app is a Car App Library navigation app that draws its own cards on the map surface with a `Canvas`, on a dedicated render thread, so scrolling stays smooth on slow head units.
+
+- `NotifListener` hears every notification change and tells the car screen to update.
+- `ShadeModel` decides which notifications show, following the same rules as the phone's shade and your choices in Choose apps.
+- `ShadeScreen` is the car screen. It answers Android Auto on one thread and draws on another.
+- `ShadeView` lays the cards out for the space the car gives it and works out what a tap landed on.
+- `VoiceReply` listens, and `VoiceScreen` shows what it heard and sends it through the original app's own Reply button.
+- `Speaker` reads notifications aloud.
+- `CarPopups` posts the six-second pop-ups while another app is on the car screen.
+
+## My other apps
+
+- [Notification Shade Widget](https://github.com/Greek-Toga/Notification-Shade-Widget): your notification shade on your phone's home screen.
+- [AA Notification Pop-Ups](https://github.com/Greek-Toga/AA-Notification-Pop-Ups): every notification as a message in Android Auto's own pop-ups and list.
 
 ## Credits
 
-- [UnknownAuto](https://github.com/GitMag/UnknownAuto) (MIT) and [Shizuku](https://github.com/RikkaApps/Shizuku) (Apache-2.0) make installation possible. This project isn't affiliated with either, or with Google or Android Auto.
+- [UnknownAuto](https://github.com/GitMag/UnknownAuto) (MIT) and [Shizuku](https://github.com/RikkaApps/Shizuku) (Apache-2.0) make installation possible. This project isn't affiliated with either.
 - Android for Cars App Library by Google (Apache-2.0).
+
+AA Notification Shade is an independent project and isn't affiliated with or endorsed by Google. Android and Android Auto are trademarks of Google LLC.
