@@ -1,0 +1,103 @@
+# AA Notification Shade
+
+Your phone's notification shade, on your car's Android Auto screen.
+
+Android Auto shows a handful of messaging apps and hides everything else. A delivery update, a 2FA code, a calendar reminder, a smart-home alert, a message from an app Google never approved for cars: none of it reaches the dashboard. You either ignore it until you park or you pick up the phone. AA Notification Shade fixes that by putting every notification on the car screen as a large, readable card, newest first, with buttons to hear it read aloud, reply by voice, or clear it.
+
+<!-- SCREENSHOTS -->
+
+## Why it exists
+
+It started as a companion to [Notification Shade Widget](https://github.com/Greek-Toga/Notification-Shade-Widget), a home-screen widget that shows the notification shade in Material You style. The widget was useful enough on the phone that the obvious gap was the car. Android Auto's own notification support only covers apps that ship a car version, and some of those (Telegram forks like Nagram, for one) show messages in the car unreliably or not at all. So this app reads the phone's notifications itself and draws them on the car screen, with no dependence on whether each app bothered to support Android Auto.
+
+## Who it's for
+
+- Drivers who use messaging apps Android Auto doesn't support, or supports badly: Telegram forks such as Nagram, community chat, work chat, anything without a car version.
+- People whose day runs on notifications that aren't messages: delivery drivers watching dispatch and order apps, contractors and field techs waiting on job alerts, parents watching school and location apps, anyone with a home-security or doorbell app.
+- Anyone who wants to glance at what just arrived without touching the phone, and have it read aloud instead of reading it.
+- Owners of older cars with small screens. The text is sized for an 800×480 head unit, which is where most factory Android Auto screens from the last decade sit.
+
+## What it does
+
+- One card per notification, strictly newest first. A new one lands on top and the rest move down. Nothing is grouped or truncated.
+- Every card shows the whole notification as it arrived: the full text, any picture at full size, and the app's icon and name. A chat with one person shows all of its unread messages. A group or channel shows its newest message.
+- Read aloud on every card, through the car speakers, with the music ducked while it speaks.
+- Reply by voice on chat notifications. You speak, the words appear on screen to check, and you tap Send. The reply goes through the source app's own reply action, so it arrives exactly as if you had replied from the phone.
+- An X on every card clears the notification in the car and on the phone at once. This can be turned off.
+- Pop-ups over other apps. While you're in Google Maps or a music app, each new notification pops up on the car screen for six seconds. Notifications that were already on the phone when you connected stay quiet, so you aren't buried in old alerts when you get in the car. Tap a pop-up to open the full list.
+- Material You colors taken from your wallpaper, on a solid background, switching with the car's day and night mode.
+- Touch and dial. Drag and flick to scroll on a touchscreen. Cars with a rotary dial or buttons get Up, Down and More in Android Auto's button strip: Up and Down move a highlight between cards, More lists the actions for the highlighted one.
+- Works in Android Auto's split-screen layout. The cards resize to whatever space the car gives them.
+- Choose which apps appear. Music and video players are left out by default because their notifications are controls, not news.
+
+## Privacy
+
+The app has no internet permission, so it cannot send your notifications anywhere. It reads them only to draw them on the car screen. Reply by voice uses your phone's own speech recognition. There are no ads, no analytics and no account.
+
+## Requirements
+
+- An Android phone on Android 14 or newer. Developed and used daily on a Pixel 10 Pro with Android 17 and Android Auto 18.1.
+- A car or head unit with Android Auto, wired or wireless.
+- A Wi-Fi connection on the phone during installation (Shizuku starts through Wireless debugging, which needs Wi-Fi).
+
+## Installing
+
+This app isn't on the Play Store, and Android Auto refuses to show apps it thinks didn't come from the Play Store. Tapping the APK in your file manager installs it, but it will never appear in the car. The fix is [UnknownAuto](https://github.com/GitMag/UnknownAuto), a free, open-source installer that records the install as coming from Google Play so Android Auto accepts it. UnknownAuto in turn needs [Shizuku](https://shizuku.rikka.app/), which gives it the system permission to do that without root.
+
+Do the setup steps first, in order. Each one is needed.
+
+### Setup on the phone (once)
+
+1. Turn on Developer options. Open Settings, go to About phone, and tap Build number seven times until it says you're a developer. Enter your PIN if asked.
+2. Turn on Wireless debugging. Open Settings, go to System, then Developer options, and turn on Wireless debugging. Allow it on your current Wi-Fi network when asked.
+3. Install Shizuku from [Google Play](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api), or download the APK from its [GitHub releases](https://github.com/RikkaApps/Shizuku/releases).
+4. Start Shizuku. Open Shizuku and, under "Start via Wireless debugging", tap Pairing. Allow its notification if asked. Then go back to Settings, Developer options, Wireless debugging, and tap "Pair device with pairing code". Type the six-digit code into the Shizuku notification. Return to Shizuku and tap Start. It should say Shizuku is running.
+5. Install UnknownAuto. Download `UnknownAuto-x.x.apk` from its [latest release](https://github.com/GitMag/UnknownAuto/releases/latest) and open it. If Android asks, allow your browser or file manager to install unknown apps, then tap Install.
+6. Turn on Android Auto's developer settings. Open Settings, search for Android Auto and open it. Scroll to the bottom and tap Version about ten times until it offers to turn on developer settings, then tap OK.
+7. In Android Auto settings, tap the ⋮ menu in the top right, open Developer settings, and turn on "Unknown sources".
+
+### Installing AA Notification Shade
+
+1. Download `AANotificationShade-1.8.apk` from this repository's [Releases](../../releases/latest).
+2. Open UnknownAuto. Tap Load APK and choose `AANotificationShade-1.8.apk`.
+3. Tap Install and confirm the system prompt. When Shizuku asks UnknownAuto for permission the first time, choose "Allow all the time".
+
+### First run
+
+1. Open AA Notification Shade on the phone and tap "Open notification access". Turn it on for AA Notification Shade.
+2. If that switch is greyed out, Android is blocking it because the app was sideloaded. Go back, tap "Open App info", tap ⋮ in the top right, choose "Allow restricted settings", confirm, and repeat step 1.
+3. Tap "Allow microphone" so Reply by voice can hear you.
+4. Under "Pop-ups in the car", tap "Allow notifications" so the app can show pop-ups on the car screen.
+5. Optional: tap "Choose apps" to hide apps you never want in the car, and use the "Delete in the car" switch to turn the X on or off.
+6. Connect to the car, open the app launcher on the car screen and tap AA Notification Shade. If it isn't there, open Android Auto settings, then Customize launcher, and make sure it's ticked.
+
+### After installing
+
+Shizuku and Wireless debugging are only needed while installing or updating. You can turn Wireless debugging off afterwards, and Shizuku stops by itself when the phone restarts. Leave Android Auto's "Unknown sources" on.
+
+### Updating
+
+Every update has to go through UnknownAuto too, or the app disappears from the car again. Start Shizuku (setup step 4; once paired, you only need to turn Wireless debugging on and tap Start), open UnknownAuto, tap Load APK, choose the new APK, and tap Update. Your settings are kept.
+
+## Limits
+
+- Tapping a card doesn't open the app it came from. Most apps have no car version, so there is nothing for Android Auto to open.
+- No typed replies. Android Auto doesn't allow a keyboard while driving.
+- No swipe to dismiss. Android Auto doesn't tell an app where a swipe started, so the X is how you clear a card.
+- Android Auto treats the app as a navigation app, because that is the only kind allowed to draw freely on the car screen. It doesn't give directions.
+
+## Building from source
+
+`build.sh` builds the APK with Android build-tools 37 (`aapt2`, `d8`, `zipalign`, `apksigner`) and `javac`, without Gradle. It expects:
+
+- build-tools in `/opt/asdk/bt/` and the Android 17 platform jar at `/opt/asdk/android-37.jar`, both from dl.google.com/android/repository
+- a signing keystore, given through the `SIGN_KS`, `SIGN_PASS` and `SIGN_ALIAS` environment variables. The release key isn't in this repository. A build signed with a different key can't update the release APK; uninstall it first.
+
+On the first build, `tools/resolve.py` downloads the Android for Cars App Library (`androidx.car.app:app:1.7.0`) and its dependencies from Google's Maven and Maven Central into `libs/`.
+
+The app is a Car App Library navigation app that draws its own cards on the map surface with a `Canvas`, on a dedicated render thread, so scrolling stays smooth on slow head units. See [CHANGELOG.md](CHANGELOG.md) for the history.
+
+## Credits
+
+- [UnknownAuto](https://github.com/GitMag/UnknownAuto) (MIT) and [Shizuku](https://github.com/RikkaApps/Shizuku) (Apache-2.0) make installation possible. This project isn't affiliated with either, or with Google or Android Auto.
+- Android for Cars App Library by Google (Apache-2.0).

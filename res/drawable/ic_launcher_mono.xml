@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AA Notification Shade icon: a car front with a notification bell on the roof corner. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.8" android:scaleY="0.8" android:translateX="10.8" android:translateY="9.2">
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+            android:pathData="M28,64l6,-16q2,-6 8,-6h24q6,0 8,6l6,16v10h-52zM39,46h30a3,3 0 0 1 3,3v4a3,3 0 0 1 -3,3h-30a3,3 0 0 1 -3,-3v-4a3,3 0 0 1 3,-3zM34,65a4,4 0 1,0 8,0a4,4 0 1,0 -8,0zM66,65a4,4 0 1,0 8,0a4,4 0 1,0 -8,0z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M33,74h5a2,2 0 0 1 2,2v3a2,2 0 0 1 -2,2h-5a2,2 0 0 1 -2,-2v-3a2,2 0 0 1 2,-2zM70,74h5a2,2 0 0 1 2,2v3a2,2 0 0 1 -2,2h-5a2,2 0 0 1 -2,-2v-3a2,2 0 0 1 2,-2z" />
+        <group android:scaleX="1.5" android:scaleY="1.5" android:translateX="54" android:translateY="19.25">
+            <path android:fillColor="#FFFFFFFF" android:pathData="M12,22c1.1,0 2,-0.9 2,-2h-4c0,1.1 0.89,2 2,2zM18,16v-5c0,-3.07 -1.64,-5.64 -4.5,-6.32V4c0,-0.83 -0.67,-1.5 -1.5,-1.5s-1.5,0.67 -1.5,1.5v0.68C7.63,5.36 6,7.92 6,11v5l-2,2v1h16v-1l-2,-2z" />
+        </group>
+    </group>
+</vector>

@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/app_name"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Large"
+            android:textSize="32sp"
+            android:fontFamily="google-sans" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Shows your notification shade on the Android Auto screen, grouped and ordered like Notification Shade Widget."
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Medium" />
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Medium"
+            android:fontFamily="google-sans-medium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="1. Turn on notification access for AA Notification Shade. It needs its own access, separate from the widget's. If the switch is greyed out, do step 2 first, then come back to this one." />
+
+        <Button
+            android:id="@+id/btn_access"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Open notification access" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="2. Only if the switch was greyed out: on the App info screen, tap the ⋮ menu (top right), choose Allow restricted settings, confirm, then repeat step 1." />
+
+        <Button
+            android:id="@+id/btn_appinfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Open App info" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="3. Allow the microphone, for Reply by voice. In the car it listens through the car's microphone, shows you what it heard, and sends only when you tap Send." />
+
+        <Button
+            android:id="@+id/btn_mic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Allow microphone" />
+
+        <TextView
+            android:id="@+id/mic_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Small" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:text="Set up Android Auto"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Large"
+            android:fontFamily="google-sans" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Android Auto only shows apps from outside the Play Store after a one-time setting.\n\n1. Open Settings, search for Android Auto and open it.\n2. Scroll to the bottom and tap Version repeatedly (about 10 times) until it asks to turn on developer settings. Tap OK.\n3. Tap the ⋮ menu (top right), open Developer settings, and turn on Unknown sources.\n4. Connect your phone to the car. Open the app launcher on the car screen and tap AA Notification Shade. If it's missing, go back to Android Auto settings, open Customize launcher, and make sure it's checked." />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:text="Pop-ups in the car"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Large"
+            android:fontFamily="google-sans" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="When AA Notification Shade isn't the app on your car screen (for example while Google Maps is open), each new notification pops up on the car screen for 6 seconds, then goes away. Tap a pop-up to open AA Notification Shade. Notifications already on your phone when you connect don't pop up: they just appear in the app's list in the car. On the phone the pop-ups stay silent." />
+
+        <Switch
+            android:id="@+id/switch_popups"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:minHeight="56dp"
+            android:text="Pop-ups in the car"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Medium" />
+
+        <Button
+            android:id="@+id/btn_notif_perm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Allow notifications" />
+
+        <TextView
+            android:id="@+id/notif_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Small" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:text="Delete in the car"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Large"
+            android:fontFamily="google-sans" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Each notification that can be cleared gets an X on the car screen. Tapping it clears the notification from your phone too, the same as swiping it away in the shade." />
+
+        <Switch
+            android:id="@+id/switch_dismiss"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:minHeight="56dp"
+            android:text="Show delete buttons"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Medium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:text="Apps in the car"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Large"
+            android:fontFamily="google-sans" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Choose which apps show their notifications in the car. Every app with notifications turned on is included until you uncheck it. Unchecked apps still appear in your notification shade and in the widget." />
+
+        <Button
+            android:id="@+id/btn_apps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Choose apps" />
+
+        <TextView
+            android:id="@+id/apps_status"
+            android:layout_marginBottom="24dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Small" />
+
+    </LinearLayout>
+</ScrollView>
