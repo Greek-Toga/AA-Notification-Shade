@@ -1,9 +1,15 @@
 name: Release
 
+# Publishes a GitHub release whenever a new APK is added to apk/ on main.
+# The version comes from the file name: apk/AANotificationShade-<version>.apk
 on:
   push:
-    tags:
-      - "v*"
+    branches: [main]
+    paths:
+      - "apk/**"
+      - ".github/workflows/release.yml"
+      - ".github/release-notes/**"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -13,17 +19,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Create the release with the APK
+      - name: Create the release with the newest APK
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="${GITHUB_REF_NAME}"
-          VERSION="${TAG#v}"
-          APK="apk/AANotificationShade-${VERSION}.apk"
+          APK=$(ls apk/AANotificationShade-*.apk | sort -V | tail -n 1)
+          VERSION=$(basename "$APK" .apk | sed 's/^AANotificationShade-//')
+          TAG="v${VERSION}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists, nothing to do"
+            exit 0
+          fi
           NOTES=".github/release-notes/${TAG}.md"
-          test -f "$APK" || { echo "Missing $APK"; exit 1; }
           if [ -f "$NOTES" ]; then
-            gh release create "$TAG" "$APK" --title "AA Notification Shade ${VERSION}" --notes-file "$NOTES"
+            gh release create "$TAG" "$APK" --target "$GITHUB_SHA" --title "AA Notification Shade ${VERSION}" --notes-file "$NOTES" --latest
           else
-            gh release create "$TAG" "$APK" --title "AA Notification Shade ${VERSION}" --generate-notes
+            gh release create "$TAG" "$APK" --target "$GITHUB_SHA" --title "AA Notification Shade ${VERSION}" --generate-notes --latest
           fi
