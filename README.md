@@ -4,7 +4,22 @@ Your phone's notification shade, on your car's Android Auto screen.
 
 Android Auto shows a handful of messaging apps and hides everything else. A delivery update, a 2FA code, a calendar reminder, a smart-home alert, a message from an app Google never approved for cars: none of it reaches the dashboard. You either ignore it until you park or you pick up the phone. AA Notification Shade fixes that by putting every notification on the car screen as a large, readable card, newest first, with buttons to hear it read aloud, reply by voice, or clear it.
 
-<!-- SCREENSHOTS -->
+## Pictures
+
+<p align="center"><img src="docs/images/hero.png" alt="A car dashboard with the notification shade on its Android Auto screen" width="800"></p>
+
+<p align="center"><img src="docs/images/car-split.png" alt="A wide car screen at night with the notification cards on the left and a music player on the right" width="400">&nbsp;&nbsp;<img src="docs/images/car-split-day.png" alt="A smaller car screen in day mode with the notification cards on the left and a music player on the right" width="375"><br>Side by side with a media player, on a wide screen and a smaller one</p>
+
+| | | |
+|:-:|:-:|:-:|
+| <img src="docs/images/car-list.png" width="230" alt="The car screen with a chat message from Marco on top and a bank alert below it, each with a Read aloud button"> | <img src="docs/images/car-picture.png" width="230" alt="A delivery notification on the car screen with its full text and a large picture of a package by a door"> | <img src="docs/images/car-voice.png" width="230" alt="The Reply to Marco screen showing the words the app heard, with Send and Try again buttons"> |
+| One card per notification,<br>newest first | Pictures at full size | Check your spoken reply,<br>then tap Send |
+| <img src="docs/images/car-popup.png" width="230" alt="A doorbell notification popping up at the top of the car screen while a map is open"> | <img src="docs/images/car-day.png" width="230" alt="The car screen in light colors with a long forum reply shown in full and a Stop reading button"> | <img src="docs/images/car-dial.png" width="230" alt="The car screen with a green outline around the selected notification"> |
+| A pop-up over another app | Day mode, reading aloud | The highlight for cars<br>with a dial |
+
+<p align="center"><img src="docs/images/phone-setup.png" alt="The setup screen on the phone from top to bottom, shown on three phones" width="560">&nbsp;&nbsp;<img src="docs/images/phone-choose-apps.png" alt="The Choose apps screen with a search box and a checkbox for each app" width="186"><br>On the phone: setup from top to bottom, and choosing which apps appear in the car</p>
+
+These pictures are drawings of the app made for this page. The apps, people and messages in them are made up. Android Auto draws its own bar and buttons, so they can look different in your car.
 
 ## Why it exists
 
