@@ -1,0 +1,29 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create the release with the APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          APK="apk/AANotificationShade-${VERSION}.apk"
+          NOTES=".github/release-notes/${TAG}.md"
+          test -f "$APK" || { echo "Missing $APK"; exit 1; }
+          if [ -f "$NOTES" ]; then
+            gh release create "$TAG" "$APK" --title "AA Notification Shade ${VERSION}" --notes-file "$NOTES"
+          else
+            gh release create "$TAG" "$APK" --title "AA Notification Shade ${VERSION}" --generate-notes
+          fi
