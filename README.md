@@ -58,7 +58,7 @@ Do the setup steps first, in order. Each one is needed.
 
 ### Installing AA Notification Shade
 
-1. Download `AANotificationShade-1.8.apk` from this repository's [Releases](../../releases/latest).
+1. Download [`AANotificationShade-1.8.apk`](https://github.com/Greek-Toga/AA-Notification-Shade/raw/main/apk/AANotificationShade-1.8.apk) from the `apk` folder of this repository. Its SHA-256 is `39f68c2400b157dfcb80cec588c278a1872d1dc27e17dd2f18f59ff1bbef87f3`.
 2. Open UnknownAuto. Tap Load APK and choose `AANotificationShade-1.8.apk`.
 3. Tap Install and confirm the system prompt. When Shizuku asks UnknownAuto for permission the first time, choose "Allow all the time".
 
